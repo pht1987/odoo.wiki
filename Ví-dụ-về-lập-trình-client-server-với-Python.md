@@ -7,4 +7,51 @@
 
 # Server
 
+## 1. Tạo server
+
+Sử dụng thư viện [pyramid](https://trypyramid.com/) và [wsgiref](http://eddmann.com/posts/understanding-python-wsgi-with-examples/) để tạo server. 
+
+Đặt tên file là server.py, import các gói thư viện:
+    
+    from wsgiref.simple_server import make_server
+    from pyramid.config import Configurator
+    from pyramid.response import Response
+
+
+Code để run server
+
+    def hello_world(request):
+        parameters = request.params.getall("your_name")  
+        #connect_db(parameters[0])      
+        return Response('Hello World!')
+    
+    if __name__ == '__main__':
+        with Configurator() as config:
+            config.add_route('hello', '/hello')
+            config.add_view(hello_world, route_name='hello')
+            app = config.make_wsgi_app()
+        server = make_server('0.0.0.0', 6543, app)
+        server.serve_forever()
+
+Run server bằng lệnh ```python server.py``` hoặc chạy trong Pycharm. Truy cập địa chỉ http://localhost:6543/hello
+
+## 2. Kết nối tới Database
+
+    import psycopg2
+
+
+    def connect_db(array_a):
+        conn = psycopg2.connect("dbname='odoo' user='odoo' host='127.0.0.1' password='odoo'")
+        cur = conn.cursor()
+        sql = "insert into test_db (user_id) values('" + str(array_a) + "')"
+        cur.execute(sql)
+        cur.execute("""SELECT user_id from test_db""")
+        rows = cur.fetchall()
+        for row in rows:
+            print "   ", row[0]
+
+        conn.commit()
+        conn.close()
+
+
 # Client 
