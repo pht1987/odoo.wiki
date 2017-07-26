@@ -3,6 +3,8 @@
 
  Client <-> Server <-> Database
 
+![](http://static.commentcamarche.net/ccm.net/pictures/9GatoZx2-jsp1-s-.png)
+
 # Server
 
 # Client 
