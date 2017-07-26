@@ -53,5 +53,10 @@ Run server bằng lệnh ```python server.py``` hoặc chạy trong Pycharm. Tru
         conn.commit()
         conn.close()
 
+## 3. Tạo bảng dữ liệu trong Database
+
+Sử dụng pgAdmin để tạo bảng ```test_db```
+
+![](http://i.imgur.com/76Sfqga.png)
 
 # Client 
