@@ -1,13 +1,13 @@
-# Kiến trúc
+# 1. Kiến trúc
 ![](https://bam.files.bbci.co.uk/bam/live/content/zjg2n39/large)
 
  Client <-> Server <-> Database
 
 ![](http://static.commentcamarche.net/ccm.net/pictures/9GatoZx2-jsp1-s-.png)
 
-# Server
+# 2. Server
 
-## 1. Tạo server
+## 2.1. Tạo server
 
 Sử dụng thư viện [pyramid](https://trypyramid.com/) và [wsgiref](http://eddmann.com/posts/understanding-python-wsgi-with-examples/) để tạo server. 
 
@@ -35,7 +35,7 @@ Code để run server
 
 Run server bằng lệnh ```python server.py``` hoặc chạy trong Pycharm. Truy cập địa chỉ http://localhost:6543/hello
 
-## 2. Kết nối tới Database
+## 2.2. Kết nối tới Database
 
     import psycopg2
 
@@ -53,10 +53,71 @@ Run server bằng lệnh ```python server.py``` hoặc chạy trong Pycharm. Tru
         conn.commit()
         conn.close()
 
-## 3. Tạo bảng dữ liệu trong Database
+## 2.3. Tạo bảng dữ liệu trong Database
 
 Sử dụng pgAdmin để tạo bảng ```test_db```
 
 ![](http://i.imgur.com/76Sfqga.png)
 
-# Client 
+
+# 3. Client 
+
+## 3.1 HTML
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Demo something</title>
+    </head>
+
+    <body>
+        <form>
+            <div>
+                Your name:   <input type="text" name="firstname" id="firstname" value="">
+                <input id="clickMe" type="button" value="Click me" onclick="doFunction();" />
+            </div>
+        </form>
+    </body>
+
+    </html>
+
+## 3.2 Javascript
+
+    <script>
+    function doFunction(){
+    var http = new XMLHttpRequest();
+    var url = "http://localhost:6543/hello";
+    var name = document.getElementById("firstname").value;
+    
+    var params = "your_name=" + name;
+    http.open("POST", url, true);
+     
+    //Send the proper header information along with the request
+    http.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    
+    http.onreadystatechange = function() {//Call a function when the state changes.
+        if(http.readyState == 4 && http.status == 200) {
+            alert(http.responseText);
+        }
+    }
+    http.send(params);
+    alert("success");
+    }
+    </script>
+
+## 3.3 CSS 
+ 
+    <style>
+    .div {
+        font-family: verdana;
+        font-size: 20px;
+        padding: 70px;
+    }
+    
+    .input {
+        background-color: lightgrey;
+        width: 300px;
+        border: 25px solid green;
+        padding: 25px;
+        margin: 25px;
+    }
+    </style>
