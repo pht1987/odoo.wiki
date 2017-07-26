@@ -8,6 +8,10 @@ Client <-> Server <-> Database
 
 # 2. Server
 
+Cài thư viện trong python: 
+ ```pip install psycopg2```
+ ```pip install pyramid```
+
 ## 2.1. Tạo server
 
 Sử dụng thư viện [pyramid](https://trypyramid.com/) và [wsgiref](http://eddmann.com/posts/understanding-python-wsgi-with-examples/) để tạo server. 
