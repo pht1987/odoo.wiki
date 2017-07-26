@@ -40,12 +40,12 @@ Run server bằng lệnh ```python server.py``` hoặc chạy trong Pycharm. Tru
     import psycopg2
 
 
-    def connect_db(array_a):
+    def connect_db(your_name):
         conn = psycopg2.connect("dbname='odoo' user='odoo' host='127.0.0.1' password='odoo'")
         cur = conn.cursor()
-        sql = "insert into test_db (user_id) values('" + str(array_a) + "')"
+        sql = "insert into test_db (user_name) values('" + your_name + "')"
         cur.execute(sql)
-        cur.execute("""SELECT user_id from test_db""")
+        cur.execute("""SELECT user_name from test_db""")
         rows = cur.fetchall()
         for row in rows:
             print "   ", row[0]
